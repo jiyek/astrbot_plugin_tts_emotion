@@ -1,0 +1,68 @@
+{
+    "enabled": {
+        "description": "启用 TTS 情绪调整",
+        "type": "bool",
+        "default": true,
+        "hint": "关闭后完全不修改 GPT-SoVITS 参数，也不自动补语音。"
+    },
+    "voice_tool_enable": {
+        "description": "允许模型自己决定发语音",
+        "type": "bool",
+        "default": true,
+        "hint": "向模型注册 speak 工具：由模型根据情景/情绪/上下文决定这句话要不要用语音说，而不是靠 trigger_probability 掷骰子。建议同时把「TTS 触发概率」设为 0，避免一条回复既自动配音又被读一遍。"
+    },
+    "auto_voice_enable": {
+        "description": "情绪到位时自动补语音",
+        "type": "bool",
+        "default": true,
+        "hint": "模型这一轮没有调用 speak 时，由插件按回复情绪和长度补一条语音；已经有 speak 语音或 <speak> 标签时不重复。关掉后只有模型主动调用或用户要求才会发语音。"
+    },
+    "auto_voice_probability": {
+        "description": "自动语音基础概率(%)",
+        "type": "int",
+        "default": 15,
+        "hint": "0-100。只对情绪明确的回复生效，并会被情绪权重放大（温柔/难过×1.6，开心×1.2，生气×0.9，毒舌×0.7）；中性回复和普通问答不会自动读。设 0 等于关闭自动语音。"
+    },
+    "auto_voice_max_chars": {
+        "description": "自动语音最长字数",
+        "type": "int",
+        "default": 80,
+        "hint": "超过这个字数（去掉 emoji/Markdown 后）就不自动读，避免把长解释念出来。带链接、代码、图片的回复也不会自动读。"
+    },
+    "auto_voice_min_interval_seconds": {
+        "description": "自动语音最小间隔(秒)",
+        "type": "int",
+        "default": 300,
+        "hint": "控制同会话内按情绪补发语音的最小间隔。群聊中的自动语音与 speak 另共用 30 秒间隔。"
+    },
+    "use_reference_audio": {
+        "description": "切换参考音频",
+        "type": "bool",
+        "default": true,
+        "hint": "使用 normal1/normal2/asking/soft 四个参考音频匹配情绪。当前语音包只有这四种参考音频。"
+    },
+    "use_prosody": {
+        "description": "微调语速与采样参数",
+        "type": "bool",
+        "default": true,
+        "hint": "根据情绪调整 speed_factor、temperature、top_k、top_p。"
+    },
+    "use_user_context": {
+        "description": "结合用户消息判断情绪",
+        "type": "bool",
+        "default": true,
+        "hint": "当 bot 回复本身没有明显情绪词时，用用户消息的情绪作为补充；例如用户说“难过”，bot 只回“嗯”也会用柔和语气。"
+    },
+    "auto_text_language": {
+        "description": "自动识别文本语言",
+        "type": "bool",
+        "default": true,
+        "hint": "中文回复自动使用 text_lang=zh，日文使用 ja，英文使用 en；避免中文回复被日文音素读错。"
+    },
+    "post_process_speed": {
+        "description": "合成后调整语速",
+        "type": "bool",
+        "default": true,
+        "hint": "若所用 GPT-SoVITS v2 API 会忽略 speed_factor，开启后用 ffmpeg atempo 在合成后实际改变语速。若 API 本身支持语速参数，可关闭此选项避免二次变速。"
+    }
+}

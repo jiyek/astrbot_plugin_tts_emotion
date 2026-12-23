@@ -1,0 +1,8 @@
+name: astrbot_plugin_tts_emotion
+display_name: TTS 情绪
+desc: 按回复情绪切换 GPT-SoVITS 参考音频与语速/温度；提供 speak 工具，并在情绪到位时主动补一条语音。
+version: v1.3.0
+author: jiyek
+astrbot_version: ">=4.17.0"
+support_platforms:
+  - aiocqhttp
